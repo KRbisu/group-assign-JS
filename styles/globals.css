@@ -3,6 +3,7 @@
   --white: #ffffff;
   --grey: #f4f4f4;
   --dark: #4a3f3f;
+  --shadow: 74, 63, 63;
 }
 
 * {
@@ -134,6 +135,11 @@ a {
   font-size: 0.6rem;
   padding: 4px 16px;
   border-radius: 12px;
+  box-shadow: 1px 1px 5px rgb(var(--shadow), 0.4);
+
+  &:hover {
+    background: var(--grey);
+  }
 }
 
 .retro-image {
@@ -188,6 +194,12 @@ a {
 .game-cover {
   aspect-ratio: 8 / 7;
   margin-bottom: 8px;
+  box-shadow: 4px 4px 4px rgb(var(--shadow), 0.1);
+
+  &:hover {
+    border: 2px solid var(--red);
+    cursor: pointer;
+  }
 }
 
 .game-tag {
