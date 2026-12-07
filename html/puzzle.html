@@ -1,0 +1,111 @@
+<!doctype html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Pixel Palace - Puzzle</title>
+    <meta name="description" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="../styles/globals.css" />
+    <script src="../scripts/games.js" defer></script>
+    <script src="../scripts/genres.js" defer></script>
+  </head>
+  <body>
+    <a href="../index.html" class="logo" id="logo">PIXEL PALACE</a>
+
+    <nav class="nav" id="nav">
+      <a href="./platformers.html" class="nav-link" id="nav-platformers"
+        >Platformers</a
+      >
+      <a href="./shooters.html" class="nav-link" id="nav-shooters">Shooters</a>
+      <a href="./puzzle.html" class="nav-link selected" id="nav-puzzle"
+        >Puzzle</a
+      >
+      <a href="./about.html" class="nav-link" id="nav-about">About</a>
+    </nav>
+
+    <form class="search" id="search">
+      <input
+        type="search"
+        class="search-input"
+        id="search-input"
+        placeholder="search.."
+      />
+      <button
+        type="submit"
+        class="search-button"
+        id="search-button"
+        aria-label="Search"
+      ></button>
+    </form>
+
+    <section class="retro" id="retro">
+      <div class="retro-text">
+        <p class="retro-subtitle">Your Top Destination for</p>
+        <h1 class="retro-title">RETRO GAMES</h1>
+        <a href="./about.html" class="retro-button" id="retro-button"
+          >About Us &gt;</a
+        >
+      </div>
+      <div class="retro-image img-placeholder" id="retro-image"></div>
+    </section>
+
+    <aside class="sidebar" id="sidebar">
+      <h2 class="sidebar-title">Games</h2>
+      <ul class="game-list" id="game-list">
+        <li class="game-item" data-game="super-mario-bros">Super Mario Bros</li>
+        <li class="game-item" data-game="donkey-kong">Donkey Kong</li>
+        <li class="game-item" data-game="sonic-the-hedgehog">
+          Sonic the hedgehog
+        </li>
+        <li class="game-item" data-game="space-invaders">Space Invaders</li>
+        <li class="game-item" data-game="galaga">Galaga</li>
+        <li class="game-item" data-game="asteroids">Asteroids</li>
+        <li class="game-item" data-game="tetris">Tetris</li>
+        <li class="game-item" data-game="lemmings">Lemmings</li>
+        <li class="game-item" data-game="puzzle-bobble">Puzzle Bobble</li>
+      </ul>
+    </aside>
+
+    <section class="popular" id="popular">
+      <h2 class="popular-title">&gt; Popular Games</h2>
+      <div class="popular-grid" id="popular-grid">
+        <article class="game-card">
+          <div class="game-cover img-placeholder"></div>
+          <span class="game-tag">platformer</span>
+          <p class="game-desc">nijntje</p>
+        </article>
+        <article class="game-card">
+          <div class="game-cover img-placeholder"></div>
+          <span class="game-tag">platformer</span>
+          <p class="game-desc">nijntje</p>
+        </article>
+        <article class="game-card">
+          <div class="game-cover img-placeholder"></div>
+          <span class="game-tag">shooter</span>
+          <p class="game-desc">nijntje</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer" id="footer">
+      <div class="footer-col">
+        <h3 class="footer-title">About Pixel Palace</h3>
+        <a href="" class="footer-link">Locations</a>
+        <a href="" class="footer-link">Press kit</a>
+        <a href="" class="footer-link">Careers</a>
+        <a href="" class="footer-link">Sponsors</a>
+      </div>
+      <div class="footer-col">
+        <h3 class="footer-title">Support</h3>
+        <a href="" class="footer-link">Contact Us</a>
+        <a href="" class="footer-link">Newsletters</a>
+        <a href="" class="footer-link">Privacy Policy</a>
+      </div>
+      <p class="footer-credit">
+        Student Project @Futuregames Stockholm, Frontend Development 2026
+      </p>
+    </footer>
+  </body>
+</html>
