@@ -1,8 +1,6 @@
-const toggleVisibility = () => {
-  let state = this.style.visibility === "visible" ? "hidden" : "visible";
-  this.style.visibility = state;
+const toggleVisibility = (element) => {
+  console.log(element.classList.contains("hidden"));
+  element.classList.contains("hidden")
+    ? element.classList.remove("hidden")
+    : element.classList.add("hidden");
 };
-
-const search_bar = document.querySelector(".search");
-
-search_bar.toggleVisibility();
