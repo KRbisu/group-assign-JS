@@ -270,6 +270,10 @@ a {
 
 .game-page-screenshot {
   aspect-ratio: 2 / 1;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: var(--dark);
   box-shadow: 4px 4px 4px rgb(var(--shadow), 0.1);
 }
 
@@ -416,7 +420,6 @@ a {
   .game-desc {
     display: none;
   }
-
 
   .game-page {
     grid-template-columns: 3fr 2fr;

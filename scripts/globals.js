@@ -8,7 +8,7 @@ const getGameObject = (gameID) => {
   return games.find((game) => game.id === gameID);
 };
 
-const updateGamePageContent = (gameID) => {
+const updateGamePageContent = (gameID = "puzzle-bobble") => {
   const game = getGameObject(gameID);
   const media = document.querySelector("#game-page-media");
 
@@ -26,6 +26,9 @@ const updateGamePageContent = (gameID) => {
 
   document.querySelector("#game-page-multiplayer").textContent =
     game.isMultiplayer ? "yes" : "no";
+
+  media.children[0].style.backgroundImage = `url(./images/gameplay/${gameID}-1.jpeg)`;
+  media.children[1].style.backgroundImage = `url(./images/gameplay/${gameID}-2.jpeg)`;
 };
 
-updateGamePageContent("tetris");
+updateGamePageContent();
