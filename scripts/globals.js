@@ -4,6 +4,11 @@ const toggleVisibility = (element) => {
     : element.classList.add("hidden");
 };
 
+function sortHighScores(games) {
+  const sortedScores = [...games.highscores].sort((a, b) => b.score - a.score);
+  return sortedScores;
+}
+
 const getGameObject = (gameID) => {
   return games.find((game) => game.id === gameID);
 };
@@ -14,11 +19,11 @@ const removeChildren = (parent) => {
   }
 };
 
-const updateGamePageContent = (gameID = "puzzle-bobble") => {
+const updateGamePageContent = (gameID = "tetris") => {
   const game = getGameObject(gameID);
   const media = document.querySelector("#game-page-media");
   const highscores = document.querySelector("#highscore-list");
-  //const sortedScores = sortScores(game.highscores);
+  const sortedScores = sortHighScores(game);
 
   document.querySelector("#game-page-title").textContent = game.title;
   document.querySelector("#game-page-desc").textContent = game.description;
@@ -40,16 +45,14 @@ const updateGamePageContent = (gameID = "puzzle-bobble") => {
 
   removeChildren(highscores);
 
-  //to do: use sorted scores
-  if (game.highscores.length <= 0) {
+  if (sortedScores.length <= 0) {
     const text = document.createElement("span");
 
     text.textContent = "no highscores yet";
     text.classList.add("highscore-item");
     highscores.appendChild(text);
   } else {
-    game.highscores.forEach((highscore) => {
-      console.log(highscore);
+    sortedScores.forEach((highscore) => {
       const entry = document.createElement("li");
       const player = document.createElement("span");
       const score = document.createElement("span");
