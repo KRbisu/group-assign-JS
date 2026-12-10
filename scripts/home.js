@@ -5,8 +5,9 @@ const retro = document.querySelectorAll(".retro");
 
 gameCard.forEach((card) => {
   card.addEventListener("click", () => {
-      toggleVisibility(gamePage);
-      popular.forEach(toggleVisibility);
-      retro.forEach(toggleVisibility);
+    toggleVisibility(gamePage);
+    popular.forEach(toggleVisibility);
+    retro.forEach(toggleVisibility);
+    updateGamePageContent();
   });
 });
