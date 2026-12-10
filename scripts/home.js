@@ -2,6 +2,7 @@ const gamePage = document.querySelector(".game-page");
 const gameCard = document.querySelectorAll(".game-card");
 const popular = document.querySelectorAll(".popular");
 const retro = document.querySelectorAll(".retro");
+const backButton = document.querySelector(".back-button");
 
 const toggleGameView = () => {
   toggleVisibility(gamePage);
@@ -15,3 +16,5 @@ gameCard.forEach((card) => {
     updateGamePageContent();
   });
 });
+
+backButton.addEventListener("click", toggleGameView);
