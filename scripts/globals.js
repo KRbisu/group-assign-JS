@@ -30,5 +30,3 @@ const updateGamePageContent = (gameID = "puzzle-bobble") => {
   media.children[0].style.backgroundImage = `url(./images/gameplay/${gameID}-1.jpeg)`;
   media.children[1].style.backgroundImage = `url(./images/gameplay/${gameID}-2.jpeg)`;
 };
-
-updateGamePageContent();
