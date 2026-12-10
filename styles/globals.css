@@ -180,6 +180,22 @@ a {
   display: none;
 }
 
+.genre-page-title {
+  color: var(--red);
+  font-size: 1.2rem;
+  line-height: 1;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.genre-page-text {
+  max-width: 60ch;
+  margin: 0 auto 16px;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
 .game-card {
   background: var(--white);
   border-radius: 8px;
@@ -428,6 +444,16 @@ a {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
+  }
+
+    .genre-page-title {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+  }
+
+  .genre-page-text {
+    font-size: 0.85rem;
+    margin-bottom: 32px;
   }
 
   .game-card,
