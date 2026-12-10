@@ -3,11 +3,15 @@ const gameCard = document.querySelectorAll(".game-card");
 const popular = document.querySelectorAll(".popular");
 const retro = document.querySelectorAll(".retro");
 
+const toggleGameView = () => {
+  toggleVisibility(gamePage);
+  popular.forEach(toggleVisibility);
+  retro.forEach(toggleVisibility);
+};
+
 gameCard.forEach((card) => {
   card.addEventListener("click", () => {
-    toggleVisibility(gamePage);
-    popular.forEach(toggleVisibility);
-    retro.forEach(toggleVisibility);
+    toggleGameView();
     updateGamePageContent();
   });
 });
