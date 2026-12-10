@@ -29,6 +29,7 @@ body {
     "nav nav"
     "search search"
     "sidebar popular"
+    "game-page game-page"
     "footer footer";
   gap: 16px;
   padding: 16px;
@@ -216,6 +217,85 @@ a {
   margin-top: 8px;
 }
 
+.game-page {
+  grid-area: game-page;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "title"
+    "info"
+    "desc"
+    "media"
+    "scores";
+  gap: 16px;
+}
+
+.game-page-title {
+  grid-area: title;
+  color: var(--red);
+  font-size: 1.8rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.game-page-info {
+  grid-area: info;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+}
+
+.game-page-fact {
+  display: flex;
+  gap: 6px;
+
+  & dt {
+    font-weight: bold;
+  }
+}
+
+.game-page-desc {
+  grid-area: desc;
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+.game-page-media {
+  grid-area: media;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.game-page-screenshot {
+  aspect-ratio: 2 / 1;
+  box-shadow: 4px 4px 4px rgb(var(--shadow), 0.1);
+}
+
+.game-page-highscores {
+  grid-area: scores;
+}
+
+.highscores-title {
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+.highscore-list {
+  font-size: 0.8rem;
+  padding-left: 1.2em;
+}
+
+.highscore-item {
+  margin-bottom: 4px;
+}
+
+.highscore-name {
+  display: inline-block;
+  min-width: 55%;
+}
+
 .footer {
   grid-area: footer;
   display: flex;
@@ -255,6 +335,7 @@ a {
       "logo nav search"
       "sidebar retro retro"
       "sidebar popular popular"
+      "sidebar game-page game-page"
       "footer footer footer";
     gap: 0;
     padding: 0;
@@ -334,6 +415,51 @@ a {
   .game-tag,
   .game-desc {
     display: none;
+  }
+
+
+  .game-page {
+    grid-template-columns: 3fr 2fr;
+    grid-template-areas:
+      "title ."
+      "desc info"
+      "scores media";
+    column-gap: 40px;
+    row-gap: 16px;
+    align-items: start;
+    padding: 48px 40px;
+  }
+
+  .game-page-title {
+    font-size: 2.5rem;
+    padding-left: 24px;
+  }
+
+  .game-page-info {
+    font-size: 1.1rem;
+  }
+
+  .game-page-desc {
+    font-size: 0.85rem;
+  }
+
+  .game-page-media {
+    gap: 24px;
+    max-width: 320px;
+  }
+
+  .game-page-highscores {
+    margin-top: 48px;
+  }
+
+  .highscores-title {
+    font-size: 1.1rem;
+    margin: 0 0 12px 40px;
+  }
+
+  .highscore-list {
+    font-size: 1.1rem;
+    line-height: 1.6;
   }
 
   .footer {
