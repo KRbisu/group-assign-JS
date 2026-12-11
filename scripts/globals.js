@@ -75,7 +75,12 @@ const updateSideBar = () => {
       break;
   }
 
-  console.log(listArray);
+  listArray.forEach((item) => {
+    const listItem = document.createElement("li");
+    listItem.classList.add("game-item");
+    listItem.textContent = item;
+    list.appendChild(listItem);
+  });
 };
 
 const updateGamePageContent = (gameID = "tetris") => {
