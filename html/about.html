@@ -10,15 +10,14 @@
     <link rel="stylesheet" href="../styles/globals.css" />
     <script src="../scripts/team.js" defer></script>
     <script src="../scripts/globals.js" defer></script>
-    <script src="../scripts/about.js" defer></script>
+    <script src="../scripts/home.js" defer></script>
+    <script src="../scripts/genre.js" defer></script>
   </head>
   <body>
     <a href="../index.html" class="logo" id="logo">PIXEL PALACE</a>
 
     <nav class="nav" id="nav">
-      <a href="./platformers.html" class="nav-link" id="nav-platformers"
-        >Platformers</a
-      >
+      <a href="./platformers.html" class="nav-link" id="nav-platformers">Platformers</a>
       <a href="./shooters.html" class="nav-link" id="nav-shooters">Shooters</a>
       <a href="./puzzle.html" class="nav-link" id="nav-puzzle">Puzzle</a>
       <a href="./about.html" class="nav-link selected" id="nav-about">About</a>
@@ -43,7 +42,7 @@
       <div class="retro-text">
         <p class="retro-subtitle">Your Top Destination for</p>
         <h1 class="retro-title">RETRO GAMES</h1>
-        <a href="./about.html" class="retro-button" id="retro-button"
+        <a href="./html/about.html" class="retro-button" id="retro-button"
           >About Us &gt;</a
         >
       </div>
@@ -85,6 +84,73 @@
           <span class="game-tag">shooter</span>
           <p class="game-desc">nijntje</p>
         </article>
+      </div>
+    </section>
+
+    <section class="game-page hidden" id="game-page">
+      <button type="button" class="back-button" id="back-button">
+        &lt; Back
+      </button>
+      <h2 class="game-page-title" id="game-page-title">SUPER MARIO BROS</h2>
+
+      <dl class="game-page-info" id="game-page-info">
+        <div class="game-page-fact">
+          <dt>Genre:</dt>
+          <dd id="game-page-genre">platformer</dd>
+        </div>
+        <div class="game-page-fact">
+          <dt>Release year:</dt>
+          <dd id="game-page-year">1985</dd>
+        </div>
+        <div class="game-page-fact">
+          <dt>Sequels:</dt>
+          <dd id="game-page-sequels">Super Mario Bros. 2</dd>
+        </div>
+        <div class="game-page-fact">
+          <dt>Platforms:</dt>
+          <dd id="game-page-platforms">NES</dd>
+        </div>
+        <div class="game-page-fact">
+          <dt>Multiplayer:</dt>
+          <dd id="game-page-multiplayer">yes</dd>
+        </div>
+      </dl>
+
+      <div class="game-page-desc" id="game-page-desc">
+        <p>
+          Super Mario Bros. follows the plumber Mario on his quest through the
+          Mushroom Kingdom to rescue Princess Toadstool from the turtle king
+          Bowser. Players run and jump through eight worlds, stomping on
+          Goombas, collecting coins and using power-ups like the Super Mushroom
+          and the Fire Flower.
+        </p>
+        <p>
+          Its smooth side-scrolling and tight controls defined the platform
+          genre for decades.
+        </p>
+      </div>
+
+      <div class="game-page-media" id="game-page-media">
+        <div class="game-page-screenshot img-placeholder"></div>
+        <div class="game-page-screenshot img-placeholder"></div>
+      </div>
+
+      <div class="game-page-highscores" id="game-page-highscores">
+        <h3 class="highscores-title">HIGHSCORES</h3>
+        <ol class="highscore-list" id="highscore-list">
+          <li class="highscore-item">
+            <span class="highscore-name">name-1</span>
+            <span class="highscore-score">score</span>
+          </li>
+          <li class="highscore-item">
+            <span class="highscore-name">name-2</span>
+            <span class="highscore-score">score</span>
+          </li>
+          <li class="highscore-item">
+            <span class="highscore-name">name-3</span>
+            <span class="highscore-score">score</span>
+          </li>
+        </ol>
       </div>
     </section>
 
