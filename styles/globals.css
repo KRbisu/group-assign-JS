@@ -189,11 +189,11 @@ a {
 }
 
 .genre-page-text {
-  max-width: 60ch;
-  margin: 0 auto 16px;
+  max-width: 60%;
+  margin: 0 0 16px;
   font-size: 0.7rem;
   line-height: 1.5;
-  text-align: center;
+  text-align: left;
 }
 
 .game-card {
