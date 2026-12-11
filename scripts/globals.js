@@ -9,8 +9,8 @@ function sortHighScores(games) {
   return sortedScores;
 }
 
-const getGameObject = (gameID) => {
-  return games.find((game) => game.id === gameID);
+const getObject = (array, type, value) => {
+  return array.find((item) => item[type] === value);
 };
 
 const getCurrentPage = () => {
@@ -32,36 +32,54 @@ const updateSideBar = () => {
   const title = document.querySelector(".sidebar-title");
   const page = getCurrentPage();
   const list = document.querySelector(".game-list");
-  let listObjectArray;
+  let listArray = [];
 
   removeChildren(list);
 
   switch (page) {
     case "home":
       title.textContent = "All Games";
-      listObjectArray = games;
+      games.forEach((element) => {
+        listArray.push(element.title);
+      });
       break;
     case "platformers":
       title.textContent = "Platformers";
-      listObjectArray = games.filter((game) => game.genre === "platformer");
+      games
+        .filter((game) => game.genre === "platformer")
+        .forEach((element) => {
+          listArray.push(element.title);
+        });
       break;
     case "shooters":
       title.textContent = "Shooters";
-      listObjectArray = games.filter((game) => game.genre === "shooter");
+      games
+        .filter((game) => game.genre === "shooter")
+        .forEach((element) => {
+          listArray.push(element.title);
+        });
       break;
     case "puzzle":
       title.textContent = "Puzzle Games";
-      listObjectArray = games.filter((game) => game.genre === "puzzle");
+      games
+        .filter((game) => game.genre === "puzzle")
+        .forEach((element) => {
+          listArray.push(element.title);
+        });
       break;
     case "about":
       title.textContent = "Team Members";
-      listObjectArray = team;
+      team.forEach((element) => {
+        listArray.push(element.name);
+      });
       break;
   }
+
+  console.log(listArray);
 };
 
 const updateGamePageContent = (gameID = "tetris") => {
-  const game = getGameObject(gameID);
+  const game = getObject(games, "id", gameID);
   const media = document.querySelector("#game-page-media");
   const highscores = document.querySelector("#highscore-list");
   const sortedScores = sortHighScores(game);
