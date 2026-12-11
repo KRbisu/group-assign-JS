@@ -32,6 +32,30 @@ const updateSideBar = () => {
   const title = document.querySelector(".sidebar-title");
   const page = getCurrentPage();
   console.log(page);
+  let listObjectArray;
+
+  switch (page) {
+    case "home":
+      title.textContent = "All Games";
+      listObjectArray = games;
+      break;
+    case "platformers":
+      title.textContent = "Platformers";
+      listObjectArray = games.filter((game) => game.genre === "platformer");
+      break;
+    case "shooters":
+      title.textContent = "Shooters";
+      listObjectArray = games.filter((game) => game.genre === "shooter");
+      break;
+    case "puzzle":
+      title.textContent = "Puzzle Games";
+      listObjectArray = games.filter((game) => game.genre === "puzzle");
+      break;
+    case "about":
+      title.textContent = "Team Members";
+      listObjectArray = team;
+      break;
+  }
 };
 
 const updateGamePageContent = (gameID = "tetris") => {
