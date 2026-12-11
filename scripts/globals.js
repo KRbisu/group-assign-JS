@@ -13,10 +13,25 @@ const getGameObject = (gameID) => {
   return games.find((game) => game.id === gameID);
 };
 
+const getCurrentPage = () => {
+  if (document.URL.includes("index.html")) return "home";
+  if (document.URL.includes("platformers.html")) return "platformers";
+  if (document.URL.includes("shooters.html")) return "shooters";
+  if (document.URL.includes("puzzle.html")) return "puzzle";
+  if (document.URL.includes("about.html")) return "about";
+  return "unknown";
+};
+
 const removeChildren = (parent) => {
   while (parent.children.length > 0) {
     parent.removeChild(parent.firstChild);
   }
+};
+
+const updateSideBar = () => {
+  const title = document.querySelector(".sidebar-title");
+  const page = getCurrentPage();
+  console.log(page);
 };
 
 const updateGamePageContent = (gameID = "tetris") => {
@@ -70,3 +85,5 @@ const updateGamePageContent = (gameID = "tetris") => {
     });
   }
 };
+
+updateSideBar();
