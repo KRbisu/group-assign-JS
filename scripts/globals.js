@@ -13,6 +13,16 @@ const getObject = (array, type, value) => {
   return array.find((item) => item[type] === value);
 };
 
+const getGameIds = (array) => {
+  const ids = [];
+
+  array.forEach((game) => {
+    ids.push(game.id);
+  });
+
+  return ids;
+};
+
 const getCurrentPage = () => {
   if (document.URL.includes("index.html")) return "home";
   if (document.URL.includes("platformers.html")) return "platformers";
