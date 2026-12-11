@@ -14,44 +14,46 @@
     <script src="../scripts/genre.js" defer></script>
   </head>
   <body>
-    <a href="../index.html" class="logo" id="logo">PIXEL PALACE</a>
+    <a href="../index.html" class="logo">PIXEL PALACE</a>
 
-    <nav class="nav" id="nav">
-      <a href="./platformers.html" class="nav-link selected" id="nav-platformers">Platformers</a>
-      <a href="./shooters.html" class="nav-link" id="nav-shooters">Shooters</a>
-      <a href="./puzzle.html" class="nav-link" id="nav-puzzle">Puzzle</a>
-      <a href="./about.html" class="nav-link" id="nav-about">About</a>
+    <nav class="nav">
+      <a href="./platformers.html" class="nav-link selected"
+        >Platformers</a
+      >
+      <a href="./shooters.html" class="nav-link"
+        >Shooters</a
+      >
+      <a href="./puzzle.html" class="nav-link">Puzzle</a>
+      <a href="./about.html" class="nav-link">About</a>
     </nav>
 
-    <form class="search" id="search">
+    <form class="search">
       <input
         type="search"
         class="search-input"
-        id="search-input"
         placeholder="search.."
       />
       <button
         type="submit"
         class="search-button"
-        id="search-button"
         aria-label="Search"
       ></button>
     </form>
 
-    <section class="retro" id="retro">
+    <section class="retro">
       <div class="retro-text">
         <p class="retro-subtitle">Your Top Destination for</p>
         <h1 class="retro-title">RETRO GAMES</h1>
-        <a href="./html/about.html" class="retro-button" id="retro-button"
+        <a href="./html/about.html" class="retro-button"
           >About Us &gt;</a
         >
       </div>
-      <div class="retro-image img-placeholder" id="retro-image"></div>
+      <div class="retro-image img-placeholder"></div>
     </section>
 
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar">
       <h2 class="sidebar-title">Games</h2>
-      <ul class="game-list" id="game-list">
+      <ul class="game-list">
         <li class="game-item" data-game="super-mario-bros">Super Mario Bros</li>
         <li class="game-item" data-game="donkey-kong">Donkey Kong</li>
         <li class="game-item" data-game="sonic-the-hedgehog">
@@ -66,74 +68,60 @@
       </ul>
     </aside>
 
-    <section class="popular" id="popular">
-      <h2 class="genre-page-title">&gt; Platformers</h2>
-      <p class="genre-page-text">
-        Platformer games are a genre of video games that require players to navigate
-        through levels by jumping, running, and avoiding obstacles. These games often
-        feature side-scrolling or top-down perspectives and emphasize precise timing
-        and spatial awareness. Platformers can range from simple and accessible to
-        complex and challenging, catering to players of all ages and skill levels.
-      </p>
-      <div class="popular-grid" id="popular-grid">
+    <section class="popular">
+      <h2 class="popular-title">&gt; Popular Games</h2>
+      <div class="popular-grid">
         <article class="game-card">
           <div class="game-cover img-placeholder"></div>
-          <span class="game-tag">platformer</span>
-          <p class="game-desc">nijntje</p>
+          <span class="game-tag"></span>
+          <p class="game-desc"></p>
         </article>
         <article class="game-card">
           <div class="game-cover img-placeholder"></div>
-          <span class="game-tag">platformer</span>
-          <p class="game-desc">nijntje</p>
+          <span class="game-tag"></span>
+          <p class="game-desc"></p>
         </article>
         <article class="game-card">
           <div class="game-cover img-placeholder"></div>
-          <span class="game-tag">shooter</span>
-          <p class="game-desc">nijntje</p>
+          <span class="game-tag"></span>
+          <p class="game-desc"></p>
         </article>
       </div>
     </section>
 
-    <section class="game-page hidden" id="game-page">
-      <button type="button" class="back-button" id="back-button">
+    <section class="game-page hidden">
+      <button type="button" class="back-button">
         &lt; Back
       </button>
-      <h2 class="game-page-title" id="game-page-title">SUPER MARIO BROS</h2>
+      <h2 class="game-page-title" id="game-page-title"></h2>
 
       <dl class="game-page-info" id="game-page-info">
         <div class="game-page-fact">
           <dt>Genre:</dt>
-          <dd id="game-page-genre">platformer</dd>
+          <dd id="game-page-genre"></dd>
         </div>
         <div class="game-page-fact">
           <dt>Release year:</dt>
-          <dd id="game-page-year">1985</dd>
+          <dd id="game-page-year"></dd>
         </div>
         <div class="game-page-fact">
           <dt>Sequels:</dt>
-          <dd id="game-page-sequels">Super Mario Bros. 2</dd>
+          <dd id="game-page-sequels"></dd>
         </div>
         <div class="game-page-fact">
           <dt>Platforms:</dt>
-          <dd id="game-page-platforms">NES</dd>
+          <dd id="game-page-platforms"></dd>
         </div>
         <div class="game-page-fact">
           <dt>Multiplayer:</dt>
-          <dd id="game-page-multiplayer">yes</dd>
+          <dd id="game-page-multiplayer"></dd>
         </div>
       </dl>
 
       <div class="game-page-desc" id="game-page-desc">
         <p>
-          Super Mario Bros. follows the plumber Mario on his quest through the
-          Mushroom Kingdom to rescue Princess Toadstool from the turtle king
-          Bowser. Players run and jump through eight worlds, stomping on
-          Goombas, collecting coins and using power-ups like the Super Mushroom
-          and the Fire Flower.
         </p>
         <p>
-          Its smooth side-scrolling and tight controls defined the platform
-          genre for decades.
         </p>
       </div>
 
@@ -145,23 +133,11 @@
       <div class="game-page-highscores" id="game-page-highscores">
         <h3 class="highscores-title">HIGHSCORES</h3>
         <ol class="highscore-list" id="highscore-list">
-          <li class="highscore-item">
-            <span class="highscore-name">name-1</span>
-            <span class="highscore-score">score</span>
-          </li>
-          <li class="highscore-item">
-            <span class="highscore-name">name-2</span>
-            <span class="highscore-score">score</span>
-          </li>
-          <li class="highscore-item">
-            <span class="highscore-name">name-3</span>
-            <span class="highscore-score">score</span>
-          </li>
         </ol>
       </div>
     </section>
 
-    <footer class="footer" id="footer">
+    <footer class="footer">
       <div class="footer-col">
         <h3 class="footer-title">About Pixel Palace</h3>
         <a href="" class="footer-link">Locations</a>
