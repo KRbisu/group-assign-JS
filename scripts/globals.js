@@ -23,6 +23,18 @@ const getGameIds = (array) => {
   return ids;
 };
 
+const getRandomGameIds = (array, amount = 3) => {
+  const ids = getGameIds(array);
+  const picked = [];
+
+  while (picked.length < amount && ids.length > 0) {
+    const index = Math.floor(Math.random() * ids.length);
+    picked.push(ids.splice(index, 1)[0]);
+  }
+
+  return picked;
+};
+
 const getCurrentPage = () => {
   if (document.URL.includes("index.html")) return "home";
   if (document.URL.includes("platformers.html")) return "platformers";
