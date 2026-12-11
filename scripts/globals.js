@@ -31,8 +31,10 @@ const removeChildren = (parent) => {
 const updateSideBar = () => {
   const title = document.querySelector(".sidebar-title");
   const page = getCurrentPage();
-  console.log(page);
+  const list = document.querySelector(".game-list");
   let listObjectArray;
+
+  removeChildren(list);
 
   switch (page) {
     case "home":
