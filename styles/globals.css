@@ -166,10 +166,11 @@ a {
 .game-item {
   font-size: 0.8rem;
   margin-bottom: 8px;
-}
 
-.game-item:first-child {
-  color: var(--red);
+  &:hover {
+    color: var(--red);
+    cursor: pointer;
+  }
 }
 
 .popular {
