@@ -211,6 +211,9 @@ a {
 
 .game-cover {
   aspect-ratio: 8 / 7;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   margin-bottom: 8px;
   box-shadow: 4px 4px 4px rgb(var(--shadow), 0.1);
 
