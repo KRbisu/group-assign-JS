@@ -48,10 +48,15 @@ a {
 .logo {
   grid-area: logo;
   justify-self: center;
+  height: 10px;
+  width: 100%;
   color: var(--red);
   font-weight: bold;
   font-size: 1.4rem;
-  padding: 8px 0;
+  background-image: url("../images/logo.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
 }
 
 .nav {
@@ -385,12 +390,13 @@ a {
 
   .logo,
   .sidebar {
-    background: var(--grey);
+    background-color: var(--grey);
     padding: 32px 24px;
   }
 
   .logo {
-    justify-self: stretch;
+    justify-self: center;
+    height: auto;
   }
 
   .nav {
@@ -447,7 +453,7 @@ a {
     gap: 24px;
   }
 
-    .genre-page-title {
+  .genre-page-title {
     font-size: 2.5rem;
     margin-bottom: 16px;
   }
