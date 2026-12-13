@@ -50,11 +50,8 @@ a {
 .logo {
   grid-area: logo;
   justify-self: center;
-  height: 50px;
   width: 100%;
-  color: var(--red);
-  font-weight: bold;
-  font-size: 1.4rem;
+  min-height: 100px;
   background-image: url("../images/logo.png");
   background-size: contain;
   background-repeat: no-repeat;
@@ -396,11 +393,6 @@ a {
   .sidebar {
     background-color: var(--grey);
     padding: 32px 24px;
-  }
-
-  .logo {
-    justify-self: center;
-    height: auto;
   }
 
   .nav {
