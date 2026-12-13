@@ -112,6 +112,7 @@ a {
 .retro {
   grid-area: retro;
   display: flex;
+  position: relative;
   align-items: center;
   gap: 12px;
   background: linear-gradient(90deg, var(--red), #f0405a);
@@ -148,7 +149,11 @@ a {
 }
 
 .retro-image {
+  position: absolute;
+  bottom: 0;
+  right: 0;
   flex: 1;
+  height: 100%;
   aspect-ratio: 3 / 2;
   background-image: url(../images/banner-image.png);
   background-size: contain;
