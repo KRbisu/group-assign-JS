@@ -197,6 +197,11 @@ a {
   margin-bottom: 8px;
   box-shadow: 4px 4px 4px rgb(var(--shadow), 0.1);
 
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: none;
+
   &:hover {
     border: 2px solid var(--red);
     cursor: pointer;
