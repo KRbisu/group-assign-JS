@@ -9,8 +9,17 @@ function sortHighScores(games) {
   return sortedScores;
 }
 
-const getGameObject = (gameID) => {
-  return games.find((game) => game.id === gameID);
+const getObject = (array, type, value) => {
+  return array.find((item) => item[type] === value);
+};
+
+const getCurrentPage = () => {
+  if (document.URL.includes("index.html")) return "home";
+  if (document.URL.includes("platformers.html")) return "platformers";
+  if (document.URL.includes("shooters.html")) return "shooters";
+  if (document.URL.includes("puzzle.html")) return "puzzle";
+  if (document.URL.includes("about.html")) return "about";
+  return "unknown";
 };
 
 const removeChildren = (parent) => {
@@ -19,8 +28,63 @@ const removeChildren = (parent) => {
   }
 };
 
+const updateSideBar = () => {
+  const title = document.querySelector(".sidebar-title");
+  const page = getCurrentPage();
+  const list = document.querySelector(".game-list");
+  let listArray = [];
+
+  removeChildren(list);
+
+  switch (page) {
+    case "home":
+      title.textContent = "All Games";
+      games.forEach((element) => {
+        listArray.push(element.title);
+      });
+      break;
+    case "platformers":
+      title.textContent = "Platformers";
+      games
+        .filter((game) => game.genre === "platformer")
+        .forEach((element) => {
+          listArray.push(element.title);
+        });
+      break;
+    case "shooters":
+      title.textContent = "Shooters";
+      games
+        .filter((game) => game.genre === "shooter")
+        .forEach((element) => {
+          listArray.push(element.title);
+        });
+      break;
+    case "puzzle":
+      title.textContent = "Puzzle Games";
+      games
+        .filter((game) => game.genre === "puzzle")
+        .forEach((element) => {
+          listArray.push(element.title);
+        });
+      break;
+    case "about":
+      title.textContent = "Team Members";
+      team.forEach((element) => {
+        listArray.push(element.name);
+      });
+      break;
+  }
+
+  listArray.forEach((item) => {
+    const listItem = document.createElement("li");
+    listItem.classList.add("game-item");
+    listItem.textContent = item;
+    list.appendChild(listItem);
+  });
+};
+
 const updateGamePageContent = (gameID = "tetris") => {
-  const game = getGameObject(gameID);
+  const game = getObject(games, "id", gameID);
   const media = document.querySelector("#game-page-media");
   const highscores = document.querySelector("#highscore-list");
   const sortedScores = sortHighScores(game);
@@ -70,3 +134,5 @@ const updateGamePageContent = (gameID = "tetris") => {
     });
   }
 };
+
+updateSideBar();
