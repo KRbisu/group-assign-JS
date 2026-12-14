@@ -13,6 +13,21 @@ const getObject = (array, type, value) => {
   return array.find((item) => item[type] === value);
 };
 
+const getRandomGames = (games, amount = 3) => {
+  const randomGames = [];
+
+  if (amount > games.length) amount = games.length;
+
+  while (randomGames.length < amount) {
+    const index = Math.floor(Math.random() * games.length);
+    if (!randomGames.includes(games[index])) {
+      randomGames.push(games[index]);
+    }
+  }
+
+  return randomGames;
+};
+
 const getCurrentPage = () => {
   if (document.URL.includes("index.html")) return "home";
   if (document.URL.includes("platformers.html")) return "platformers";
