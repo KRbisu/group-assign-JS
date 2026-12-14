@@ -13,8 +13,17 @@ const toggleGameView = () => {
 gameCard.forEach((card) => {
   card.addEventListener("click", () => {
     toggleGameView();
-    updateGamePageContent();
+    updateGamePageContent(card.dataset.game);
   });
 });
 
 backButton.addEventListener("click", toggleGameView);
+
+gameCard.forEach((card) => {
+  const gameID = card.dataset.game;
+  const cover = card.querySelector(".game-cover");
+
+  if (cover) {
+    cover.style.backgroundImage = `url(./images/covers/${gameID}.jpeg)`;
+  }
+});
