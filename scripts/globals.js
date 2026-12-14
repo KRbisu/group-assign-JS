@@ -13,26 +13,19 @@ const getObject = (array, type, value) => {
   return array.find((item) => item[type] === value);
 };
 
-const getGameIds = (array) => {
-  const ids = [];
+const getRandomGames = (games, amount = 3) => {
+  const randomGames = [];
 
-  array.forEach((game) => {
-    ids.push(game.id);
-  });
+  if (amount > games.length) amount = games.length;
 
-  return ids;
-};
-
-const getRandomGameIds = (array, amount = 3) => {
-  const ids = getGameIds(array);
-  const picked = [];
-
-  while (picked.length < amount && ids.length > 0) {
-    const index = Math.floor(Math.random() * ids.length);
-    picked.push(ids.splice(index, 1)[0]);
+  while (randomGames.length < amount) {
+    const index = Math.floor(Math.random() * games.length);
+    if (!randomGames.includes(games[index])) {
+      randomGames.push(games[index]);
+    }
   }
 
-  return picked;
+  return randomGames;
 };
 
 const getCurrentPage = () => {
