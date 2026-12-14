@@ -103,6 +103,7 @@ const updateGamePageContent = (gameID = "tetris") => {
   const media = document.querySelector("#game-page-media");
   const highscores = document.querySelector("#highscore-list");
   const sortedScores = sortHighScores(game);
+  const prefix = getCurrentPage() === "home" ? "." : "..";
 
   document.querySelector("#game-page-title").textContent = game.title;
   document.querySelector("#game-page-desc").textContent = game.description;
@@ -119,8 +120,8 @@ const updateGamePageContent = (gameID = "tetris") => {
   document.querySelector("#game-page-multiplayer").textContent =
     game.isMultiplayer ? "yes" : "no";
 
-  media.children[0].style.backgroundImage = `url(./images/gameplay/${gameID}-1.jpeg)`;
-  media.children[1].style.backgroundImage = `url(./images/gameplay/${gameID}-2.jpeg)`;
+  media.children[0].style.backgroundImage = `url(${prefix}/images/gameplay/${gameID}-1.jpeg)`;
+  media.children[1].style.backgroundImage = `url(${prefix}/images/gameplay/${gameID}-2.jpeg)`;
 
   removeChildren(highscores);
 
