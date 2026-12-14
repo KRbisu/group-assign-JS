@@ -17,13 +17,19 @@ gameCard.forEach((card) => {
   });
 });
 
-backButton.addEventListener("click", toggleGameView);
+if (backButton) {
+  backButton.addEventListener("click", toggleGameView);
+}
 
-gameCard.forEach((card) => {
-  const gameID = card.dataset.game;
+// displayed game covers / home page 
+gameCard.forEach((card, index) => {
+  const game = games.find((game) => game.id === card.dataset.game)
+    || games[index];
+
   const cover = card.querySelector(".game-cover");
 
-  if (cover) {
-    cover.style.backgroundImage = `url(./images/covers/${gameID}.jpeg)`;
+  if (game && cover) {
+    card.dataset.game = game.id;
+    cover.style.backgroundImage = `url(./images/covers/${game.id}.jpeg)`;
   }
 });
