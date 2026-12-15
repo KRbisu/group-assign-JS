@@ -1,4 +1,3 @@
-
 const gamePage = document.querySelector(".game-page");
 const gameCard = document.querySelectorAll(".game-card");
 const popular = document.querySelectorAll(".popular");
@@ -26,4 +25,4 @@ gameCard.forEach((card, index) => {
   });
 });
 
-backButton?.addEventListener("click", toggleGameView);
+backButton.addEventListener("click", toggleGameView);
