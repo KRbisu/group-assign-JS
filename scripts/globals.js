@@ -1,7 +1,19 @@
+const gamePage = document.querySelector(".game-page");
+const gameCard = document.querySelectorAll(".game-card");
+const popular = document.querySelectorAll(".popular");
+const retro = document.querySelectorAll(".retro");
+const backButton = document.querySelector(".back-button");
+
 const toggleVisibility = (element) => {
   element.classList.contains("hidden")
     ? element.classList.remove("hidden")
     : element.classList.add("hidden");
+};
+
+const toggleGameView = () => {
+  toggleVisibility(gamePage);
+  retro.forEach(toggleVisibility);
+  popular.forEach(toggleVisibility);
 };
 
 function sortHighScores(games) {
@@ -173,7 +185,8 @@ const onSideBarHover = (gameName) => {
 
 const onSideBarClick = (gameName) => {
   const game = getObject(games, "title", gameName);
-  updateGamePageContent(game);
+  updateGamePageContent(game.id);
+  toggleGameView();
 };
 
 document.querySelector(".game-list").addEventListener("mouseover", (event) => {
