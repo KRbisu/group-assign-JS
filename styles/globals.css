@@ -203,6 +203,11 @@ a {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   padding: 12px;
   text-align: center;
+  position: relative;
+
+  &:hover {
+    z-index: 10;
+  }
 }
 
 .game-card:nth-child(n + 2) {
@@ -222,6 +227,52 @@ a {
   &:hover {
     border: 2px solid var(--red);
     cursor: pointer;
+  }
+
+  &:hover ~ .game-card-details {
+    display: flex;
+  }
+}
+
+/* Game preview card */
+
+.game-card-details {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  width: 220px;
+  max-width: 100%;
+  padding: 24px;
+  background: var(--white);
+  color: var(--dark);
+  border-radius: 24px;
+  box-shadow: 1px 1px 5px rgb(var(--shadow), 0.4);
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.8rem;
+  text-align: center;
+  pointer-events: none;
+
+  & .preview-image {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+  }
+
+  & .preview-genre {
+    background: var(--red);
+    color: var(--white);
+    font-size: 0.7rem;
+    padding: 4px 16px;
+    border-radius: 12px;
+  }
+
+  & p {
+    font-size: 0.7rem;
+    line-height: 1.5;
   }
 }
 
@@ -452,7 +503,7 @@ a {
     gap: 24px;
   }
 
-    .genre-page-title {
+  .genre-page-title {
     font-size: 2.5rem;
     margin-bottom: 16px;
   }
@@ -460,7 +511,6 @@ a {
   .genre-page-text {
     font-size: 0.85rem;
     margin-bottom: 32px;
-
   }
 
   .game-card,
