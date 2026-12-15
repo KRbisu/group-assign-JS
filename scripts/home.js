@@ -5,4 +5,9 @@ gameCard.forEach((card) => {
   });
 });
 
-backButton.addEventListener("click", toggleGameView);
+backButton.addEventListener("click", (event) => {
+  toggleGameView();
+  for (const child of gameList.children) {
+    child.classList.remove("red");
+  }
+});
