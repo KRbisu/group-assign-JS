@@ -37,6 +37,45 @@ const getCurrentPage = () => {
   return "unknown";
 };
 
+const getCurrentGames = () => {
+  const currentGames = [];
+  let genre;
+
+  switch (getCurrentPage()) {
+    case "home":
+      games.forEach((element) => {
+        currentGames.push(element);
+      });
+      break;
+    case "platformers":
+      genre = "platformer";
+      break;
+    case "shooters":
+      genre = "shooter";
+      break;
+    case "puzzle":
+      genre = "puzzle";
+      break;
+    case "about":
+      team.forEach((element) => {
+        currentGames.push(element);
+      });
+      break;
+  }
+
+  if (genre) {
+    games
+      .filter((game) => game.genre === genre)
+      .forEach((element) => {
+        currentGames.push(element);
+      });
+  }
+
+  return currentGames;
+};
+
+console.log(getCurrentGames());
+
 const removeChildren = (parent) => {
   while (parent.children.length > 0) {
     parent.removeChild(parent.firstChild);
