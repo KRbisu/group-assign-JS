@@ -30,14 +30,6 @@ const team = [
     image: "url('../images/team/johan.jpg')",
   },
   {
-    name: "Zakariye",
-    interests: [""],
-    profile: "",
-    contributions: [""],
-    githubHandle: "",
-    image: "url('../images/team/zakariye.jpg')",
-  },
-  {
     name: "Rebecca",
     interests: ["(pixel)art", "games", "making things"],
     profile:
