@@ -10,11 +10,30 @@ const toggleGameView = () => {
   retro.forEach(toggleVisibility);
 };
 
-gameCard.forEach((card) => {
+const getRandomGames = (games, amount = 3) => {
+  const randomGames = [];
+
+  if (amount > games.length) amount = games.length;
+
+  while (randomGames.length < amount) {
+    const index = Math.floor(Math.random() * games.length);
+    if (!randomGames.includes(games[index])) {
+      randomGames.push(games[index]);
+    }
+  }
+
+  return randomGames;
+};
+
+const randomGames = getRandomGames(games, 3);
+
+gameCard.forEach((card, index) => {
   card.addEventListener("click", () => {
     toggleGameView();
-    updateGamePageContent();
-  });
+    updateGamePageContent(randomGames[index].id);
+  }); 
+  console.log(randomGames[index].image);
+  card.querySelector(".game-cover").style.backgroundImage = `url(images/covers/${randomGames[index].id}.jpeg)`;
 });
 
 backButton.addEventListener("click", toggleGameView);
