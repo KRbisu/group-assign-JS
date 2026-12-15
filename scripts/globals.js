@@ -3,6 +3,7 @@ const gameCard = document.querySelectorAll(".game-card");
 const popular = document.querySelectorAll(".popular");
 const retro = document.querySelectorAll(".retro");
 const backButton = document.querySelector(".back-button");
+const gameList = document.querySelector(".game-list");
 
 const toggleVisibility = (element) => {
   element.classList.contains("hidden")
@@ -179,25 +180,42 @@ const updateGamePageContent = (gameID = "tetris") => {
   }
 };
 
-const onSideBarHover = (gameName) => {
-  const game = getObject(games, "title", gameName);
+const onSideBarHover = (name) => {
+  //const game = getObject(games, "title", name);
 };
 
-const onSideBarClick = (gameName) => {
-  const game = getObject(games, "title", gameName);
-  updateGamePageContent(game.id);
-  toggleGameView();
+const onSideBarClick = (name) => {
+  let pageName;
+
+  if (getCurrentPage() != "about") {
+    pageName = getObject(games, "title", name).id;
+  } else {
+    console.log("team page! this still needs css");
+    pageName = getObject(team, "name", name).name;
+  }
+
+  updateGamePageContent(pageName);
+  if (gamePage.classList.contains("hidden")) toggleGameView();
 };
 
-document.querySelector(".game-list").addEventListener("mouseover", (event) => {
+gameList.addEventListener("mouseover", (event) => {
   if (event.target.classList.contains("game-item")) {
     onSideBarHover(event.target.textContent);
   }
 });
 
-document.querySelector(".game-list").addEventListener("click", (event) => {
+gameList.addEventListener("click", (event) => {
   if (event.target.classList.contains("game-item")) {
-    onSideBarClick(event.target.textContent);
+    if (event.target.classList.contains("red")) {
+      event.target.classList.remove("red");
+      toggleGameView();
+    } else {
+      for (const child of gameList.children) {
+        child.classList.remove("red");
+      }
+      event.target.classList.toggle("red");
+      onSideBarClick(event.target.textContent);
+    }
   }
 });
 
