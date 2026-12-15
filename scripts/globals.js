@@ -167,5 +167,26 @@ const updateGamePageContent = (gameID = "tetris") => {
   }
 };
 
+const onSideBarHover = (gameName) => {
+  const game = getObject(games, "title", gameName);
+};
+
+const onSideBarClick = (gameName) => {
+  const game = getObject(games, "title", gameName);
+  updateGamePageContent(game);
+};
+
+document.querySelector(".game-list").addEventListener("mouseover", (event) => {
+  if (event.target.classList.contains("game-item")) {
+    onSideBarHover(event.target.textContent);
+  }
+});
+
+document.querySelector(".game-list").addEventListener("click", (event) => {
+  if (event.target.classList.contains("game-item")) {
+    onSideBarClick(event.target.textContent);
+  }
+});
+
 getCurrentGames();
 updateSideBar();
