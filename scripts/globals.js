@@ -129,6 +129,16 @@ const getRandomGames = (amount = 3) => {
 
 const randomGames = getRandomGames(3);
 
+const imagePathing = window.location.pathname.includes("/html/") ? "../" : "";
+const displayGameCover = gameCard.forEach((card, index) => {
+  card.addEventListener("click", () => {
+    toggleGameView();
+    updateGamePageContent(randomGames[index].id);
+  });
+  card.querySelector(".game-cover").style.backgroundImage =
+    `url(${imagePathing}images/covers/${randomGames[index].id}.jpeg)`;
+});
+
 const updateGamePageContent = (gameID = "tetris") => {
   const game = getObject(games, "id", gameID);
   const media = document.querySelector("#game-page-media");
@@ -208,6 +218,13 @@ gameList.addEventListener("click", (event) => {
       event.target.classList.toggle("red");
       onSideBarClick(event.target.textContent);
     }
+  }
+});
+
+const backBotton = backButton.addEventListener("click", (event) => {
+  toggleGameView();
+  for (const child of gameList.children) {
+    child.classList.remove("red");
   }
 });
 
