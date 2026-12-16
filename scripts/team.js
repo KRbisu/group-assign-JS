@@ -1,6 +1,6 @@
 const team = [
   {
-    name: "Jonathan",
+    name: "Jonatan",
     image: "",
     age: "",
     interests: "",

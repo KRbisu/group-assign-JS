@@ -13,6 +13,21 @@ const getObject = (array, type, value) => {
   return array.find((item) => item[type] === value);
 };
 
+const getRandomGames = (games, amount = 3) => {
+  const randomGames = [];
+
+  if (amount > games.length) amount = games.length;
+
+  while (randomGames.length < amount) {
+    const index = Math.floor(Math.random() * games.length);
+    if (!randomGames.includes(games[index])) {
+      randomGames.push(games[index]);
+    }
+  }
+
+  return randomGames;
+};
+
 const getCurrentPage = () => {
   if (document.URL.includes("index.html")) return "home";
   if (document.URL.includes("platformers.html")) return "platformers";
@@ -20,6 +35,43 @@ const getCurrentPage = () => {
   if (document.URL.includes("puzzle.html")) return "puzzle";
   if (document.URL.includes("about.html")) return "about";
   return "unknown";
+};
+
+const getCurrentGames = () => {
+  const currentGames = [];
+  let genre;
+
+  switch (getCurrentPage()) {
+    case "home":
+      games.forEach((element) => {
+        currentGames.push(element);
+      });
+      break;
+    case "platformers":
+      genre = "platformer";
+      break;
+    case "shooters":
+      genre = "shooter";
+      break;
+    case "puzzle":
+      genre = "puzzle";
+      break;
+    case "about":
+      team.forEach((element) => {
+        currentGames.push(element);
+      });
+      break;
+  }
+
+  if (genre) {
+    games
+      .filter((game) => game.genre === genre)
+      .forEach((element) => {
+        currentGames.push(element);
+      });
+  }
+
+  return currentGames;
 };
 
 const removeChildren = (parent) => {
@@ -30,55 +82,34 @@ const removeChildren = (parent) => {
 
 const updateSideBar = () => {
   const title = document.querySelector(".sidebar-title");
-  const page = getCurrentPage();
   const list = document.querySelector(".game-list");
-  let listArray = [];
+  const currentGames = getCurrentGames();
 
   removeChildren(list);
 
-  switch (page) {
+  switch (getCurrentPage()) {
     case "home":
-      title.textContent = "All Games";
-      games.forEach((element) => {
-        listArray.push(element.title);
-      });
+      title.textContent = "All games";
       break;
     case "platformers":
       title.textContent = "Platformers";
-      games
-        .filter((game) => game.genre === "platformer")
-        .forEach((element) => {
-          listArray.push(element.title);
-        });
       break;
     case "shooters":
       title.textContent = "Shooters";
-      games
-        .filter((game) => game.genre === "shooter")
-        .forEach((element) => {
-          listArray.push(element.title);
-        });
       break;
     case "puzzle":
       title.textContent = "Puzzle Games";
-      games
-        .filter((game) => game.genre === "puzzle")
-        .forEach((element) => {
-          listArray.push(element.title);
-        });
       break;
     case "about":
       title.textContent = "Team Members";
-      team.forEach((element) => {
-        listArray.push(element.name);
-      });
       break;
   }
 
-  listArray.forEach((item) => {
+  currentGames.forEach((game) => {
     const listItem = document.createElement("li");
     listItem.classList.add("game-item");
-    listItem.textContent = item;
+    listItem.textContent =
+      getCurrentPage() === "about" ? game.name : game.title;
     list.appendChild(listItem);
   });
 };
@@ -88,6 +119,7 @@ const updateGamePageContent = (gameID = "tetris") => {
   const media = document.querySelector("#game-page-media");
   const highscores = document.querySelector("#highscore-list");
   const sortedScores = sortHighScores(game);
+  const prefix = getCurrentPage() === "home" ? "." : "..";
 
   document.querySelector("#game-page-title").textContent = game.title;
   document.querySelector("#game-page-desc").textContent = game.description;
@@ -104,8 +136,8 @@ const updateGamePageContent = (gameID = "tetris") => {
   document.querySelector("#game-page-multiplayer").textContent =
     game.isMultiplayer ? "yes" : "no";
 
-  media.children[0].style.backgroundImage = `url(./images/gameplay/${gameID}-1.jpeg)`;
-  media.children[1].style.backgroundImage = `url(./images/gameplay/${gameID}-2.jpeg)`;
+  media.children[0].style.backgroundImage = `url(${prefix}/images/gameplay/${gameID}-1.jpeg)`;
+  media.children[1].style.backgroundImage = `url(${prefix}/images/gameplay/${gameID}-2.jpeg)`;
 
   removeChildren(highscores);
 
@@ -135,4 +167,5 @@ const updateGamePageContent = (gameID = "tetris") => {
   }
 };
 
+getCurrentGames();
 updateSideBar();
