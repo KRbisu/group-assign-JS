@@ -37,6 +37,43 @@ const getCurrentPage = () => {
   return "unknown";
 };
 
+const getCurrentGames = () => {
+  const currentGames = [];
+  let genre;
+
+  switch (getCurrentPage()) {
+    case "home":
+      games.forEach((element) => {
+        currentGames.push(element);
+      });
+      break;
+    case "platformers":
+      genre = "platformer";
+      break;
+    case "shooters":
+      genre = "shooter";
+      break;
+    case "puzzle":
+      genre = "puzzle";
+      break;
+    case "about":
+      team.forEach((element) => {
+        currentGames.push(element);
+      });
+      break;
+  }
+
+  if (genre) {
+    games
+      .filter((game) => game.genre === genre)
+      .forEach((element) => {
+        currentGames.push(element);
+      });
+  }
+
+  return currentGames;
+};
+
 const removeChildren = (parent) => {
   while (parent.children.length > 0) {
     parent.removeChild(parent.firstChild);
@@ -45,55 +82,34 @@ const removeChildren = (parent) => {
 
 const updateSideBar = () => {
   const title = document.querySelector(".sidebar-title");
-  const page = getCurrentPage();
   const list = document.querySelector(".game-list");
-  let listArray = [];
+  const currentGames = getCurrentGames();
 
   removeChildren(list);
 
-  switch (page) {
+  switch (getCurrentPage()) {
     case "home":
-      title.textContent = "All Games";
-      games.forEach((element) => {
-        listArray.push(element.title);
-      });
+      title.textContent = "All games";
       break;
     case "platformers":
       title.textContent = "Platformers";
-      games
-        .filter((game) => game.genre === "platformer")
-        .forEach((element) => {
-          listArray.push(element.title);
-        });
       break;
     case "shooters":
       title.textContent = "Shooters";
-      games
-        .filter((game) => game.genre === "shooter")
-        .forEach((element) => {
-          listArray.push(element.title);
-        });
       break;
     case "puzzle":
       title.textContent = "Puzzle Games";
-      games
-        .filter((game) => game.genre === "puzzle")
-        .forEach((element) => {
-          listArray.push(element.title);
-        });
       break;
     case "about":
       title.textContent = "Team Members";
-      team.forEach((element) => {
-        listArray.push(element.name);
-      });
       break;
   }
 
-  listArray.forEach((item) => {
+  currentGames.forEach((game) => {
     const listItem = document.createElement("li");
     listItem.classList.add("game-item");
-    listItem.textContent = item;
+    listItem.textContent =
+      getCurrentPage() === "about" ? game.name : game.title;
     list.appendChild(listItem);
   });
 };
@@ -151,4 +167,5 @@ const updateGamePageContent = (gameID = "tetris") => {
   }
 };
 
+getCurrentGames();
 updateSideBar();
