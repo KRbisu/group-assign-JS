@@ -1,7 +1,18 @@
+const gamePage = document.querySelector(".game-page");
+const gameCard = document.querySelectorAll(".game-card");
+const popular = document.querySelectorAll(".popular");
+const retro = document.querySelectorAll(".retro");
+const backButton = document.querySelector(".back-button");
+
 const toggleVisibility = (element) => {
   element.classList.contains("hidden")
     ? element.classList.remove("hidden")
     : element.classList.add("hidden");
+};
+const toggleGameView = () => {
+  toggleVisibility(gamePage);
+  popular.forEach(toggleVisibility);
+  retro.forEach(toggleVisibility);
 };
 
 function sortHighScores(games) {
@@ -11,21 +22,6 @@ function sortHighScores(games) {
 
 const getObject = (array, type, value) => {
   return array.find((item) => item[type] === value);
-};
-
-const getRandomGames = (games, amount = 3) => {
-  const randomGames = [];
-
-  if (amount > games.length) amount = games.length;
-
-  while (randomGames.length < amount) {
-    const index = Math.floor(Math.random() * games.length);
-    if (!randomGames.includes(games[index])) {
-      randomGames.push(games[index]);
-    }
-  }
-
-  return randomGames;
 };
 
 const getCurrentPage = () => {
@@ -113,6 +109,24 @@ const updateSideBar = () => {
     list.appendChild(listItem);
   });
 };
+
+const getRandomGames = (amount = 3) => {
+  const randomGames = [];
+  currentGames = getCurrentGames();
+  console.log(currentGames);
+  if (amount > currentGames.length) amount = currentGames.length;
+
+  while (randomGames.length < amount) {
+    const index = Math.floor(Math.random() * currentGames.length);
+    if (!randomGames.includes(currentGames[index])) {
+      randomGames.push(currentGames[index]);
+    }
+  }
+
+  return randomGames;
+};
+
+const randomGames = getRandomGames(3);
 
 const updateGamePageContent = (gameID = "tetris") => {
   const game = getObject(games, "id", gameID);
