@@ -180,10 +180,6 @@ const updateGamePageContent = (gameID = "tetris") => {
   }
 };
 
-const onSideBarHover = (name) => {
-  //const game = getObject(games, "title", name);
-};
-
 const onSideBarClick = (name) => {
   let pageName;
 
@@ -197,12 +193,6 @@ const onSideBarClick = (name) => {
   updateGamePageContent(pageName);
   if (gamePage.classList.contains("hidden")) toggleGameView();
 };
-
-gameList.addEventListener("mouseover", (event) => {
-  if (event.target.classList.contains("game-item")) {
-    onSideBarHover(event.target.textContent);
-  }
-});
 
 gameList.addEventListener("click", (event) => {
   if (event.target.classList.contains("game-item")) {
