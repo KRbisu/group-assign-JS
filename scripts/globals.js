@@ -1,7 +1,20 @@
+const gamePage = document.querySelector(".game-page");
+const gameCard = document.querySelectorAll(".game-card");
+const popular = document.querySelectorAll(".popular");
+const retro = document.querySelectorAll(".retro");
+const backButton = document.querySelector(".back-button");
+const gameList = document.querySelector(".game-list");
+
 const toggleVisibility = (element) => {
   element.classList.contains("hidden")
     ? element.classList.remove("hidden")
     : element.classList.add("hidden");
+};
+
+const toggleGameView = () => {
+  toggleVisibility(gamePage);
+  popular.forEach(toggleVisibility);
+  retro.forEach(toggleVisibility);
 };
 
 function sortHighScores(games) {
@@ -11,21 +24,6 @@ function sortHighScores(games) {
 
 const getObject = (array, type, value) => {
   return array.find((item) => item[type] === value);
-};
-
-const getRandomGames = (games, amount = 3) => {
-  const randomGames = [];
-
-  if (amount > games.length) amount = games.length;
-
-  while (randomGames.length < amount) {
-    const index = Math.floor(Math.random() * games.length);
-    if (!randomGames.includes(games[index])) {
-      randomGames.push(games[index]);
-    }
-  }
-
-  return randomGames;
 };
 
 const getCurrentPage = () => {
@@ -114,6 +112,33 @@ const updateSideBar = () => {
   });
 };
 
+const getRandomGames = (amount = 3) => {
+  const randomGames = [];
+  currentGames = getCurrentGames();
+  if (amount > currentGames.length) amount = currentGames.length;
+
+  while (randomGames.length < amount) {
+    const index = Math.floor(Math.random() * currentGames.length);
+    if (!randomGames.includes(currentGames[index])) {
+      randomGames.push(currentGames[index]);
+    }
+  }
+
+  return randomGames;
+};
+
+const randomGames = getRandomGames(3);
+
+const imagePrefix = window.location.pathname.includes("/html/") ? "../" : "";
+const displayGameCover = gameCard.forEach((card, index) => {
+  card.addEventListener("click", () => {
+    toggleGameView();
+    updateGamePageContent(randomGames[index].id);
+  });
+  card.querySelector(".game-cover").style.backgroundImage =
+    `url(${imagePrefix}images/covers/${randomGames[index].id}.jpeg)`;
+});
+
 const updateGamePageContent = (gameID = "tetris") => {
   const game = getObject(games, "id", gameID);
   const media = document.querySelector("#game-page-media");
@@ -166,6 +191,44 @@ const updateGamePageContent = (gameID = "tetris") => {
     });
   }
 };
+
+const onSideBarClick = (name) => {
+  let pageName;
+
+  if (getCurrentPage() != "about") {
+    pageName = getObject(games, "title", name).id;
+  } else {
+    console.log("team page! this still needs css");
+    pageName = getObject(team, "name", name).name;
+  }
+
+  updateGamePageContent(pageName);
+  if (gamePage.classList.contains("hidden")) toggleGameView();
+};
+
+gameList.addEventListener("click", (event) => {
+  if (event.target.classList.contains("game-item")) {
+    if (event.target.classList.contains("red")) {
+      event.target.classList.remove("red");
+      toggleGameView();
+    } else {
+      for (const child of gameList.children) {
+        child.classList.remove("red");
+      }
+      event.target.classList.toggle("red");
+      onSideBarClick(event.target.textContent);
+    }
+  }
+});
+
+function handleBackClick(event) {
+  toggleGameView();
+  for (const child of gameList.children) {
+    child.classList.remove("red");
+  }
+}
+
+backButton.addEventListener("click", handleBackClick);
 
 getCurrentGames();
 updateSideBar();
