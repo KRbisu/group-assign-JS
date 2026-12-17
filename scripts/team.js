@@ -12,11 +12,7 @@ const team = [
     interests: ["Anime", "Gaming", "Coding", "Art", "Design", "Photography"],
     profile:
       "UX/UI designer who's now studying frontend development. Loves being creative and experimenting with different designs. Currently learning more about coding and how to bring own ideas to life.",
-    contributions: [
-      "Dynamic game preview cards",
-      "Game covers",
-      "Collected game images",
-    ],
+    contributions: ["Dynamic game preview cards", "Collected game images"],
     githubHandle: "somasabahs-cloud",
     image: "url('../images/team/soma.jpg')",
   },
@@ -29,6 +25,7 @@ const team = [
       "Boilerplate HTML & CSS",
       "Game-page toggle",
       "Game randomiser",
+      "'Popular Games' cards",
       "Clean-up",
     ],
     githubHandle: "KRbisu",
