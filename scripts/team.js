@@ -1,18 +1,23 @@
 const team = [
   {
     name: "Jonatan",
-    interests: [""],
-    profile: "",
-    contributions: [""],
-    githubHandle: "",
+    interests: ["None"],
+    profile: "Frontend development student at Futuregames",
+    contributions: ["Highscore sorter function", "About-us page HTML & CSS"],
+    githubHandle: "JonatanKsson",
     image: "url('../images/team/jonatan.jpg')",
   },
   {
     name: "Soma",
-    interests: [""],
-    profile: "",
-    contributions: [""],
-    githubHandle: "",
+    interests: ["Anime", "Gaming", "Coding", "Art", "Design", "Photography"],
+    profile:
+      "UX/UI designer who's now studying frontend development. Loves being creative and experimenting with different designs. Currently learning more about coding and how to bring own ideas to life.",
+    contributions: [
+      "Dynamic game preview cards",
+      "Game covers",
+      "Collected game images",
+    ],
+    githubHandle: "somasabahs-cloud",
     image: "url('../images/team/soma.jpg')",
   },
   {
@@ -37,8 +42,8 @@ const team = [
     contributions: [
       "Visual design of the website",
       "Dynamic sidebar",
-      "Dynamic game information",
-      "General fixes",
+      "Dynamic game/team information",
+      "So many code reviews",
     ],
     githubHandle: "iClaimThisName",
     image: "url('../images/team/rebecca.jpg')",
