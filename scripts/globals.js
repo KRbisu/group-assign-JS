@@ -10,6 +10,7 @@ const toggleVisibility = (element) => {
     ? element.classList.remove("hidden")
     : element.classList.add("hidden");
 };
+
 const toggleGameView = () => {
   toggleVisibility(gamePage);
   popular.forEach(toggleVisibility);
@@ -114,7 +115,6 @@ const updateSideBar = () => {
 const getRandomGames = (amount = 3) => {
   const randomGames = [];
   currentGames = getCurrentGames();
-  console.log(currentGames);
   if (amount > currentGames.length) amount = currentGames.length;
 
   while (randomGames.length < amount) {
@@ -129,14 +129,14 @@ const getRandomGames = (amount = 3) => {
 
 const randomGames = getRandomGames(3);
 
-const imagePathing = window.location.pathname.includes("/html/") ? "../" : "";
+const imagePrefix = window.location.pathname.includes("/html/") ? "../" : "";
 const displayGameCover = gameCard.forEach((card, index) => {
   card.addEventListener("click", () => {
     toggleGameView();
     updateGamePageContent(randomGames[index].id);
   });
   card.querySelector(".game-cover").style.backgroundImage =
-    `url(${imagePathing}images/covers/${randomGames[index].id}.jpeg)`;
+    `url(${imagePrefix}images/covers/${randomGames[index].id}.jpeg)`;
 });
 
 const updateGamePageContent = (gameID = "tetris") => {
@@ -221,12 +221,14 @@ gameList.addEventListener("click", (event) => {
   }
 });
 
-const backBotton = backButton.addEventListener("click", (event) => {
+function handleBackClick(event) {
   toggleGameView();
   for (const child of gameList.children) {
     child.classList.remove("red");
   }
-});
+}
+
+backButton.addEventListener("click", handleBackClick);
 
 getCurrentGames();
 updateSideBar();
