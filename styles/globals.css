@@ -180,6 +180,9 @@ a {
 
   &:hover {
     color: var(--red);
+  }
+
+  &:hover {
     cursor: url(../images/cursor-pointer.png), pointer;
   }
 }
@@ -340,7 +343,7 @@ a {
 
 .highscore-list {
   font-size: 0.8rem;
-  padding-left: 1.2em;
+  padding-left: 16px;
 }
 
 .highscore-item {
@@ -352,72 +355,74 @@ a {
   min-width: 55%;
 }
 
+body > .back-button {
+  grid-area: popular;
+}
+
 .team-profile {
+  grid-area: game-page;
   display: flex;
   flex-direction: column;
-  gap: 30px;
-  padding: 24px;
-  width: 100%;
+  gap: 24px;
 }
 
 .team-info {
-  flex: 2;
   min-width: 0;
 }
 
 .team-name {
   color: var(--red);
-  font-size: 2rem;
-  margin-bottom: 3px;
+  font-size: 1.8rem;
+  line-height: 1;
+  text-transform: uppercase;
+  margin-bottom: 8px;
 }
 
 .team-interests {
+  font-size: 0.8rem;
   font-style: italic;
-  margin-bottom: 30px;
+  margin-bottom: 24px;
 }
 
 .team-description,
 .team-contributions {
-  margin-bottom: 24px;
-}
+  margin-bottom: 16px;
 
-.team-description h2, 
-.team-contributions h2 {
-  font-size: 1.1rem;
-  margin-bottom: 8px;
-}
+  & h2 {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
 
-.team-description p,
-.team-contributions p {
-  font-size: 1rem;
-  line-height: 2;
-  white-space: pre-line;
-  margin: 0;
+  & p {
+    font-size: 0.8rem;
+    line-height: 1.8;
+    white-space: pre-line;
+  }
 }
 
 .team-image-section {
+  order: -1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  align-self: center;
-  padding: 0;
-  margin: 0;
+  gap: 12px;
 }
 
 .team-image {
-  width: 160px;
-  height: 160px;
+  width: 40%; 
+  aspect-ratio: 1 / 1;
   border: 4px solid var(--red);
   border-radius: 50%;
   object-fit: cover;
+  background: var(--grey);
 }
 
 .team-github {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 16px;
-  color: var(--dark);
+  font-size: 0.9rem;
 }
 
 .footer {
@@ -580,7 +585,7 @@ a {
 
   .game-page-media {
     gap: 24px;
-    max-width: 320px;
+    max-width: 80%;
   }
 
   .game-page-highscores {
@@ -600,25 +605,50 @@ a {
   .team-profile {
     flex-direction: row;
     align-items: flex-start;
-    gap: 36px;
-    padding: 40px 40px 120px;
+    gap: 64px;
+    padding: 48px 40px 120px;
   }
 
   .team-info {
     flex: 1;
+    max-width: 55%;
   }
 
   .team-name {
     font-size: 2.5rem;
+    padding-left: 24px;
   }
 
   .team-interests {
+    font-size: 1rem;
     margin-bottom: 40px;
   }
 
+  .team-description,
+  .team-contributions {
+    margin-bottom: 24px;
+
+    & h2 {
+      font-size: 1.1rem;
+    }
+
+    & p {
+      font-size: 1rem;
+    }
+  }
+
+  .team-image-section {
+    order: 0;
+    flex: 1;
+    margin-top: 48px;
+  }
+
   .team-image {
-    width: 190px;
-    height: 190px;
+    width: 55%;
+  }
+
+  .team-github {
+    font-size: 1.1rem;
   }
 
   .footer {
