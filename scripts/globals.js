@@ -13,8 +13,8 @@ const toggleVisibility = (element) => {
 
 const toggleGameView = () => {
   toggleVisibility(gamePage);
-  retro.forEach(toggleVisibility);
   popular.forEach(toggleVisibility);
+  retro.forEach(toggleVisibility);
 };
 
 function sortHighScores(games) {
@@ -24,21 +24,6 @@ function sortHighScores(games) {
 
 const getObject = (array, type, value) => {
   return array.find((item) => item[type] === value);
-};
-
-const getRandomGames = (games, amount = 3) => {
-  const randomGames = [];
-
-  if (amount > games.length) amount = games.length;
-
-  while (randomGames.length < amount) {
-    const index = Math.floor(Math.random() * games.length);
-    if (!randomGames.includes(games[index])) {
-      randomGames.push(games[index]);
-    }
-  }
-
-  return randomGames;
 };
 
 const getCurrentPage = () => {
@@ -127,6 +112,33 @@ const updateSideBar = () => {
   });
 };
 
+const getRandomGames = (amount = 3) => {
+  const randomGames = [];
+  currentGames = getCurrentGames();
+  if (amount > currentGames.length) amount = currentGames.length;
+
+  while (randomGames.length < amount) {
+    const index = Math.floor(Math.random() * currentGames.length);
+    if (!randomGames.includes(currentGames[index])) {
+      randomGames.push(currentGames[index]);
+    }
+  }
+
+  return randomGames;
+};
+
+const randomGames = getRandomGames(3);
+
+const imagePrefix = window.location.pathname.includes("/html/") ? "../" : "";
+const displayGameCover = gameCard.forEach((card, index) => {
+  card.addEventListener("click", () => {
+    toggleGameView();
+    updateGamePageContent(randomGames[index].id);
+  });
+  card.querySelector(".game-cover").style.backgroundImage =
+    `url(${imagePrefix}images/covers/${randomGames[index].id}.jpeg)`;
+});
+
 const updateGamePageContent = (gameID = "tetris") => {
   const game = getObject(games, "id", gameID);
   const media = document.querySelector("#game-page-media");
@@ -208,6 +220,15 @@ gameList.addEventListener("click", (event) => {
     }
   }
 });
+
+function handleBackClick(event) {
+  toggleGameView();
+  for (const child of gameList.children) {
+    child.classList.remove("red");
+  }
+}
+
+backButton.addEventListener("click", handleBackClick);
 
 getCurrentGames();
 updateSideBar();
