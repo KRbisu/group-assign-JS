@@ -1,15 +1,3 @@
-const gamePage = document.querySelector(".game-page");
-const gameCard = document.querySelectorAll(".game-card");
-const popular = document.querySelectorAll(".popular");
-const retro = document.querySelectorAll(".retro");
-const backButton = document.querySelector(".back-button");
-
-const toggleGameView = () => {
-  toggleVisibility(gamePage);
-  popular.forEach(toggleVisibility);
-  retro.forEach(toggleVisibility);
-};
-
 gameCard.forEach((card) => {
   card.addEventListener("click", () => {
     toggleGameView();
@@ -17,4 +5,9 @@ gameCard.forEach((card) => {
   });
 });
 
-backButton.addEventListener("click", toggleGameView);
+backButton.addEventListener("click", (event) => {
+  toggleGameView();
+  for (const child of gameList.children) {
+    child.classList.remove("red");
+  }
+});
