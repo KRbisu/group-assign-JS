@@ -25,7 +25,7 @@ const team = [
       "Boilerplate HTML & CSS",
       "Game-page toggle",
       "Game randomiser",
-      "'Popular Games' cards",
+      "Display game card images",
       "Clean-up",
     ],
     githubHandle: "KRbisu",
@@ -33,13 +33,14 @@ const team = [
   },
   {
     name: "Rebecca",
-    interests: ["(pixel)art", "games", "making things"],
+    interests: ["(Pixel)art", "Games", "Making things"],
     profile:
       "Drive by anything that seems creative and fun. Runs on coffee, äppelmos and pure luck",
     contributions: [
       "Visual design of the website",
       "Dynamic sidebar",
-      "Dynamic game/team information",
+      "Dynamic game information",
+      "Dynamic team information",
       "So many code reviews",
     ],
     githubHandle: "iClaimThisName",
