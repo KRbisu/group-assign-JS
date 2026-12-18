@@ -132,8 +132,9 @@ const randomGames = getRandomGames(3);
 const imagePrefix = window.location.pathname.includes("/html/") ? "../" : "";
 const gamePreview = (type = "sidebar", game, preview) => {
   if (type === "sidebar") {
-    preview.style.left = "unset";
-    preview.style.right = "-100%";
+    preview.style.left = "150%";
+    preview.style.top = "0";
+    preview.style.maxWidth = "180px";
   }
 
   preview.textContent = game.title;
@@ -258,6 +259,24 @@ gameList.addEventListener("click", (event) => {
       event.target.classList.toggle("red");
       onSideBarClick(event.target.textContent);
     }
+  }
+});
+
+gameList.addEventListener("mouseover", (event) => {
+  if (event.target.classList.contains("game-item")) {
+    console.log(event.target.textContent);
+    const game = getObject(games, "title", event.target.textContent);
+    const preview = document.createElement("div");
+    preview.classList.add("game-card-details");
+    event.target.appendChild(preview);
+
+    gamePreview("sidebar", game, preview);
+  }
+});
+
+gameList.addEventListener("mouseout", (event) => {
+  if (event.target.classList.contains("game-item")) {
+    removeChildren(event.target);
   }
 });
 

@@ -565,6 +565,7 @@ body > .back-button {
   }
 
   .game-item {
+    position: relative;
     font-size: 0.7rem;
   }
 
