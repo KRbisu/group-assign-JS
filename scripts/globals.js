@@ -192,18 +192,29 @@ const updateGamePageContent = (gameID = "tetris") => {
   }
 };
 
+const updateTeamPageContent = (member = "random") => {
+  let memberObject;
+
+  if (member === "random") {
+    memberObject = team[Math.floor(Math.random() * team.length)];
+  } else {
+    memberObject = team.filter((entry) => entry.name === member)[0];
+  }
+
+  console.log(memberObject);
+};
+
 const onSideBarClick = (name) => {
   let pageName;
 
   if (getCurrentPage() != "about") {
     pageName = getObject(games, "title", name).id;
+    updateGamePageContent(pageName);
+    if (gamePage.classList.contains("hidden")) toggleGameView();
   } else {
     console.log("team page! this still needs css");
     pageName = getObject(team, "name", name).name;
   }
-
-  updateGamePageContent(pageName);
-  if (gamePage.classList.contains("hidden")) toggleGameView();
 };
 
 gameList.addEventListener("click", (event) => {
@@ -232,3 +243,5 @@ backButton.addEventListener("click", handleBackClick);
 
 getCurrentGames();
 updateSideBar();
+
+if (getCurrentPage() === "about") updateTeamPageContent("Rebecca");
