@@ -213,6 +213,15 @@ const updateTeamPageContent = (member = "random") => {
   document.querySelector(".team-github-name").textContent =
     memberObject.githubHandle;
   document.querySelector(".team-image").src = memberObject.image;
+
+  const contributions = document.querySelector(".team-contributions");
+  removeChildren(contributions, 1);
+  memberObject.contributions.forEach((contribution, index) => {
+    section = document.createElement("p");
+    section.classList.add("team-contributions-text");
+    section.textContent = "- " + memberObject.contributions[index];
+    contributions.appendChild(section);
+  });
 };
 
 const onSideBarClick = (name) => {
