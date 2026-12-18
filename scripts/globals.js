@@ -139,6 +139,40 @@ const displayGameCover = gameCard.forEach((card, index) => {
     `url(${imagePrefix}images/covers/${randomGames[index].id}.jpeg)`;
 });
 
+const gamePreview = (type = "sidebar", game, preview) => {
+  if (type === "sidebar") {
+    preview.style.left = "unset";
+    preview.style.right = "-100%";
+  }
+
+  preview.textContent = game.title;
+
+  const image = document.createElement("img");
+  image.classList.add("preview-image");
+  image.src = `${imagePrefix}images/covers/${game.id}.jpeg`;
+  image.alt = game.title;
+
+  const genre = document.createElement("span");
+  genre.classList.add("preview-genre");
+  genre.textContent = game.genre;
+
+  const players = document.createElement("p");
+  players.textContent = `Max players: ${game.maxPlayers}`;
+
+  const multiplayer = document.createElement("p");
+  multiplayer.textContent = game.isMultiplayer
+    ? "Multiplayer"
+    : "Single-player";
+
+  const year = document.createElement("p");
+  year.textContent = `Released: ${game.year}`;
+
+  const platforms = document.createElement("p");
+  platforms.textContent = game.platforms.join(", ");
+
+  preview.append(image, genre, players, multiplayer, year, platforms);
+};
+
 const updateGamePageContent = (gameID = "tetris") => {
   const game = getObject(games, "id", gameID);
   const media = document.querySelector("#game-page-media");
@@ -232,3 +266,11 @@ backButton.addEventListener("click", handleBackClick);
 
 getCurrentGames();
 updateSideBar();
+
+gameCard.forEach((card, index) => {
+  gamePreview(
+    "card",
+    randomGames[index],
+    card.querySelector(".game-card-details"),
+  );
+});
