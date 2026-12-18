@@ -1,7 +1,20 @@
+const gamePage = document.querySelector(".game-page");
+const gameCard = document.querySelectorAll(".game-card");
+const popular = document.querySelectorAll(".popular");
+const retro = document.querySelectorAll(".retro");
+const backButton = document.querySelector(".back-button");
+const gameList = document.querySelector(".game-list");
+
 const toggleVisibility = (element) => {
   element.classList.contains("hidden")
     ? element.classList.remove("hidden")
     : element.classList.add("hidden");
+};
+
+const toggleGameView = () => {
+  toggleVisibility(gamePage);
+  popular.forEach(toggleVisibility);
+  retro.forEach(toggleVisibility);
 };
 
 function sortHighScores(games) {
@@ -22,6 +35,43 @@ const getCurrentPage = () => {
   return "unknown";
 };
 
+const getCurrentGames = () => {
+  const currentGames = [];
+  let genre;
+
+  switch (getCurrentPage()) {
+    case "home":
+      games.forEach((element) => {
+        currentGames.push(element);
+      });
+      break;
+    case "platformers":
+      genre = "platformer";
+      break;
+    case "shooters":
+      genre = "shooter";
+      break;
+    case "puzzle":
+      genre = "puzzle";
+      break;
+    case "about":
+      team.forEach((element) => {
+        currentGames.push(element);
+      });
+      break;
+  }
+
+  if (genre) {
+    games
+      .filter((game) => game.genre === genre)
+      .forEach((element) => {
+        currentGames.push(element);
+      });
+  }
+
+  return currentGames;
+};
+
 const removeChildren = (parent) => {
   while (parent.children.length > 0) {
     parent.removeChild(parent.firstChild);
@@ -30,64 +80,71 @@ const removeChildren = (parent) => {
 
 const updateSideBar = () => {
   const title = document.querySelector(".sidebar-title");
-  const page = getCurrentPage();
   const list = document.querySelector(".game-list");
-  let listArray = [];
+  const currentGames = getCurrentGames();
 
   removeChildren(list);
 
-  switch (page) {
+  switch (getCurrentPage()) {
     case "home":
-      title.textContent = "All Games";
-      games.forEach((element) => {
-        listArray.push(element.title);
-      });
+      title.textContent = "All games";
       break;
     case "platformers":
       title.textContent = "Platformers";
-      games
-        .filter((game) => game.genre === "platformer")
-        .forEach((element) => {
-          listArray.push(element.title);
-        });
       break;
     case "shooters":
       title.textContent = "Shooters";
-      games
-        .filter((game) => game.genre === "shooter")
-        .forEach((element) => {
-          listArray.push(element.title);
-        });
       break;
     case "puzzle":
       title.textContent = "Puzzle Games";
-      games
-        .filter((game) => game.genre === "puzzle")
-        .forEach((element) => {
-          listArray.push(element.title);
-        });
       break;
     case "about":
       title.textContent = "Team Members";
-      team.forEach((element) => {
-        listArray.push(element.name);
-      });
       break;
   }
 
-  listArray.forEach((item) => {
+  currentGames.forEach((game) => {
     const listItem = document.createElement("li");
     listItem.classList.add("game-item");
-    listItem.textContent = item;
+    listItem.textContent =
+      getCurrentPage() === "about" ? game.name : game.title;
     list.appendChild(listItem);
   });
 };
+
+const getRandomGames = (amount = 3) => {
+  const randomGames = [];
+  currentGames = getCurrentGames();
+  if (amount > currentGames.length) amount = currentGames.length;
+
+  while (randomGames.length < amount) {
+    const index = Math.floor(Math.random() * currentGames.length);
+    if (!randomGames.includes(currentGames[index])) {
+      randomGames.push(currentGames[index]);
+    }
+  }
+
+  return randomGames;
+};
+
+const randomGames = getRandomGames(3);
+
+const imagePrefix = window.location.pathname.includes("/html/") ? "../" : "";
+const displayGameCover = gameCard.forEach((card, index) => {
+  card.addEventListener("click", () => {
+    toggleGameView();
+    updateGamePageContent(randomGames[index].id);
+  });
+  card.querySelector(".game-cover").style.backgroundImage =
+    `url(${imagePrefix}images/covers/${randomGames[index].id}.jpeg)`;
+});
 
 const updateGamePageContent = (gameID = "tetris") => {
   const game = getObject(games, "id", gameID);
   const media = document.querySelector("#game-page-media");
   const highscores = document.querySelector("#highscore-list");
   const sortedScores = sortHighScores(game);
+  const prefix = getCurrentPage() === "home" ? "." : "..";
 
   document.querySelector("#game-page-title").textContent = game.title;
   document.querySelector("#game-page-desc").textContent = game.description;
@@ -104,8 +161,8 @@ const updateGamePageContent = (gameID = "tetris") => {
   document.querySelector("#game-page-multiplayer").textContent =
     game.isMultiplayer ? "yes" : "no";
 
-  media.children[0].style.backgroundImage = `url(./images/gameplay/${gameID}-1.jpeg)`;
-  media.children[1].style.backgroundImage = `url(./images/gameplay/${gameID}-2.jpeg)`;
+  media.children[0].style.backgroundImage = `url(${prefix}/images/gameplay/${gameID}-1.jpeg)`;
+  media.children[1].style.backgroundImage = `url(${prefix}/images/gameplay/${gameID}-2.jpeg)`;
 
   removeChildren(highscores);
 
@@ -135,4 +192,43 @@ const updateGamePageContent = (gameID = "tetris") => {
   }
 };
 
+const onSideBarClick = (name) => {
+  let pageName;
+
+  if (getCurrentPage() != "about") {
+    pageName = getObject(games, "title", name).id;
+  } else {
+    console.log("team page! this still needs css");
+    pageName = getObject(team, "name", name).name;
+  }
+
+  updateGamePageContent(pageName);
+  if (gamePage.classList.contains("hidden")) toggleGameView();
+};
+
+gameList.addEventListener("click", (event) => {
+  if (event.target.classList.contains("game-item")) {
+    if (event.target.classList.contains("red")) {
+      event.target.classList.remove("red");
+      toggleGameView();
+    } else {
+      for (const child of gameList.children) {
+        child.classList.remove("red");
+      }
+      event.target.classList.toggle("red");
+      onSideBarClick(event.target.textContent);
+    }
+  }
+});
+
+function handleBackClick(event) {
+  toggleGameView();
+  for (const child of gameList.children) {
+    child.classList.remove("red");
+  }
+}
+
+backButton.addEventListener("click", handleBackClick);
+
+getCurrentGames();
 updateSideBar();
