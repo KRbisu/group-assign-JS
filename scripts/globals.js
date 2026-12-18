@@ -130,13 +130,54 @@ const getRandomGames = (amount = 3) => {
 const randomGames = getRandomGames(3);
 
 const imagePrefix = window.location.pathname.includes("/html/") ? "../" : "";
-const displayGameCover = gameCard.forEach((card, index) => {
+const gamePreview = (type = "sidebar", game, preview) => {
+  if (type === "sidebar") {
+    preview.style.left = "150%";
+    preview.style.top = "0";
+    preview.style.maxWidth = "180px";
+  }
+
+  preview.textContent = game.title;
+
+  const image = document.createElement("img");
+  image.classList.add("preview-image");
+  image.src = `${imagePrefix}images/covers/${game.id}.jpeg`;
+  image.alt = game.title;
+
+  const genre = document.createElement("span");
+  genre.classList.add("preview-genre");
+  genre.textContent = game.genre;
+
+  const players = document.createElement("p");
+  players.textContent = `Max players: ${game.maxPlayers}`;
+
+  const multiplayer = document.createElement("p");
+  multiplayer.textContent = game.isMultiplayer
+    ? "Multiplayer"
+    : "Single-player";
+
+  const year = document.createElement("p");
+  year.textContent = `Released: ${game.year}`;
+
+  const platforms = document.createElement("p");
+  platforms.textContent = game.platforms.join(", ");
+
+  preview.append(image, genre, players, multiplayer, year, platforms);
+};
+
+const gameCards = gameCard.forEach((card, index) => {
   card.addEventListener("click", () => {
     toggleGameView();
     updateGamePageContent(randomGames[index].id);
   });
   card.querySelector(".game-cover").style.backgroundImage =
     `url(${imagePrefix}images/covers/${randomGames[index].id}.jpeg)`;
+
+  gamePreview(
+    "card",
+    randomGames[index],
+    card.querySelector(".game-card-details"),
+  );
 });
 
 const updateGamePageContent = (gameID = "tetris") => {
@@ -204,7 +245,6 @@ const updateTeamPageContent = (member = "random") => {
     memberObject = team.filter((entry) => entry.name === member)[0];
   }
 
-  console.log(memberObject);
   document.querySelector(".team-name").textContent = memberObject.name;
   document.querySelector(".team-interests-text").textContent =
     memberObject.interests.join(", ");
@@ -249,8 +289,28 @@ gameList.addEventListener("click", (event) => {
         child.classList.remove("red");
       }
       event.target.classList.toggle("red");
+      removeChildren(event.target);
       onSideBarClick(event.target.textContent);
     }
+  }
+});
+
+gameList.addEventListener("mouseover", (event) => {
+  if (getCurrentPage() != "about") {
+    if (event.target.classList.contains("game-item")) {
+      const game = getObject(games, "title", event.target.textContent);
+      const preview = document.createElement("div");
+      preview.classList.add("game-card-details");
+      event.target.appendChild(preview);
+
+      gamePreview("sidebar", game, event.target.children[0]);
+    }
+  }
+});
+
+gameList.addEventListener("mouseout", (event) => {
+  if (event.target.classList.contains("game-item")) {
+    removeChildren(event.target, 0);
   }
 });
 
