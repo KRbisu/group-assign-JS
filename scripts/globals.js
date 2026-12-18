@@ -72,9 +72,9 @@ const getCurrentGames = () => {
   return currentGames;
 };
 
-const removeChildren = (parent) => {
-  while (parent.children.length > 0) {
-    parent.removeChild(parent.firstChild);
+const removeChildren = (parent, remaining = 0) => {
+  while (parent.children.length > remaining) {
+    parent.removeChild(parent.lastChild);
   }
 };
 
