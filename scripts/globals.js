@@ -197,6 +197,9 @@ const updateTeamPageContent = (member = "random") => {
 
   if (member === "random") {
     memberObject = team[Math.floor(Math.random() * team.length)];
+    for (const child of gameList.children) {
+      if (child.textContent === memberObject.name) child.classList.add("red");
+    }
   } else {
     memberObject = team.filter((entry) => entry.name === member)[0];
   }
