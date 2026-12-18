@@ -245,7 +245,6 @@ const updateTeamPageContent = (member = "random") => {
     memberObject = team.filter((entry) => entry.name === member)[0];
   }
 
-  console.log(memberObject);
   document.querySelector(".team-name").textContent = memberObject.name;
   document.querySelector(".team-interests-text").textContent =
     memberObject.interests.join(", ");
