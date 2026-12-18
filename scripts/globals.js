@@ -290,6 +290,7 @@ gameList.addEventListener("click", (event) => {
         child.classList.remove("red");
       }
       event.target.classList.toggle("red");
+      removeChildren(event.target);
       onSideBarClick(event.target.textContent);
     }
   }
@@ -297,19 +298,18 @@ gameList.addEventListener("click", (event) => {
 
 gameList.addEventListener("mouseover", (event) => {
   if (event.target.classList.contains("game-item")) {
-    console.log(event.target.textContent);
     const game = getObject(games, "title", event.target.textContent);
     const preview = document.createElement("div");
     preview.classList.add("game-card-details");
     event.target.appendChild(preview);
 
-    gamePreview("sidebar", game, preview);
+    gamePreview("sidebar", game, event.target.children[0]);
   }
 });
 
 gameList.addEventListener("mouseout", (event) => {
   if (event.target.classList.contains("game-item")) {
-    removeChildren(event.target);
+    removeChildren(event.target, 0);
   }
 });
 
