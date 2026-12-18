@@ -297,13 +297,15 @@ gameList.addEventListener("click", (event) => {
 });
 
 gameList.addEventListener("mouseover", (event) => {
-  if (event.target.classList.contains("game-item")) {
-    const game = getObject(games, "title", event.target.textContent);
-    const preview = document.createElement("div");
-    preview.classList.add("game-card-details");
-    event.target.appendChild(preview);
+  if (getCurrentPage() != "about") {
+    if (event.target.classList.contains("game-item")) {
+      const game = getObject(games, "title", event.target.textContent);
+      const preview = document.createElement("div");
+      preview.classList.add("game-card-details");
+      event.target.appendChild(preview);
 
-    gamePreview("sidebar", game, event.target.children[0]);
+      gamePreview("sidebar", game, event.target.children[0]);
+    }
   }
 });
 
