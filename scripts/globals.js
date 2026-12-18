@@ -205,6 +205,14 @@ const updateTeamPageContent = (member = "random") => {
   }
 
   console.log(memberObject);
+  document.querySelector(".team-name").textContent = memberObject.name;
+  document.querySelector(".team-interests-text").textContent =
+    memberObject.interests.join(", ");
+  document.querySelector(".team-description-text").textContent =
+    memberObject.profile;
+  document.querySelector(".team-github-name").textContent =
+    memberObject.githubHandle;
+  document.querySelector(".team-image").src = memberObject.image;
 };
 
 const onSideBarClick = (name) => {
