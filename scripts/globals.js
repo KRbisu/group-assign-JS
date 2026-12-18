@@ -212,16 +212,18 @@ const onSideBarClick = (name) => {
     updateGamePageContent(pageName);
     if (gamePage.classList.contains("hidden")) toggleGameView();
   } else {
-    console.log("team page! this still needs css");
     pageName = getObject(team, "name", name).name;
+    updateTeamPageContent(pageName);
   }
 };
 
 gameList.addEventListener("click", (event) => {
   if (event.target.classList.contains("game-item")) {
     if (event.target.classList.contains("red")) {
-      event.target.classList.remove("red");
-      toggleGameView();
+      if (getCurrentPage() != "about") {
+        event.target.classList.remove("red");
+        toggleGameView();
+      }
     } else {
       for (const child of gameList.children) {
         child.classList.remove("red");
@@ -244,4 +246,4 @@ backButton.addEventListener("click", handleBackClick);
 getCurrentGames();
 updateSideBar();
 
-if (getCurrentPage() === "about") updateTeamPageContent("Rebecca");
+if (getCurrentPage() === "about") updateTeamPageContent();
