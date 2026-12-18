@@ -72,9 +72,9 @@ const getCurrentGames = () => {
   return currentGames;
 };
 
-const removeChildren = (parent) => {
-  while (parent.children.length > 0) {
-    parent.removeChild(parent.firstChild);
+const removeChildren = (parent, remaining = 0) => {
+  while (parent.children.length > remaining) {
+    parent.removeChild(parent.lastChild);
   }
 };
 
@@ -233,25 +233,58 @@ const updateGamePageContent = (gameID = "tetris") => {
   }
 };
 
+const updateTeamPageContent = (member = "random") => {
+  let memberObject;
+
+  if (member === "random") {
+    memberObject = team[Math.floor(Math.random() * team.length)];
+    for (const child of gameList.children) {
+      if (child.textContent === memberObject.name) child.classList.add("red");
+    }
+  } else {
+    memberObject = team.filter((entry) => entry.name === member)[0];
+  }
+
+  console.log(memberObject);
+  document.querySelector(".team-name").textContent = memberObject.name;
+  document.querySelector(".team-interests-text").textContent =
+    memberObject.interests.join(", ");
+  document.querySelector(".team-description-text").textContent =
+    memberObject.profile;
+  document.querySelector(".team-github-name").textContent =
+    memberObject.githubHandle;
+  document.querySelector(".team-image").src = memberObject.image;
+
+  const contributions = document.querySelector(".team-contributions");
+  removeChildren(contributions, 1);
+  memberObject.contributions.forEach((contribution, index) => {
+    section = document.createElement("p");
+    section.classList.add("team-contributions-text");
+    section.textContent = "- " + memberObject.contributions[index];
+    contributions.appendChild(section);
+  });
+};
+
 const onSideBarClick = (name) => {
   let pageName;
 
   if (getCurrentPage() != "about") {
     pageName = getObject(games, "title", name).id;
+    updateGamePageContent(pageName);
+    if (gamePage.classList.contains("hidden")) toggleGameView();
   } else {
-    console.log("team page! this still needs css");
     pageName = getObject(team, "name", name).name;
+    updateTeamPageContent(pageName);
   }
-
-  updateGamePageContent(pageName);
-  if (gamePage.classList.contains("hidden")) toggleGameView();
 };
 
 gameList.addEventListener("click", (event) => {
   if (event.target.classList.contains("game-item")) {
     if (event.target.classList.contains("red")) {
-      event.target.classList.remove("red");
-      toggleGameView();
+      if (getCurrentPage() != "about") {
+        event.target.classList.remove("red");
+        toggleGameView();
+      }
     } else {
       for (const child of gameList.children) {
         child.classList.remove("red");
@@ -291,3 +324,5 @@ backButton.addEventListener("click", handleBackClick);
 
 getCurrentGames();
 updateSideBar();
+
+if (getCurrentPage() === "about") updateTeamPageContent();
