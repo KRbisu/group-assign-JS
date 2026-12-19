@@ -169,6 +169,15 @@ const gameCards = gameCard.forEach((card, index) => {
   card.addEventListener("click", () => {
     toggleGameView();
     updateGamePageContent(randomGames[index].id);
+
+    for (const child of gameList.children) {
+      removeChildren(child);
+      child.classList.remove("red");
+
+      if (child.textContent === randomGames[index].title) {
+        child.classList.add("red");
+      }
+    }
   });
   card.querySelector(".game-cover").style.backgroundImage =
     `url(${imagePrefix}images/covers/${randomGames[index].id}.jpeg)`;
