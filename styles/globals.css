@@ -132,6 +132,9 @@ a {
   font-size: 1.8rem;
   line-height: 1;
   margin: 4px 0 12px;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 0 4px var(--red), 0 0 8px var(--red);
 }
 
 .retro-button {
@@ -558,6 +561,9 @@ body > .back-button {
 
   .retro-title {
     font-size: 1.5rem;
+    position: static;
+    z-index: auto;
+    text-shadow: none;
   }
 
   .retro-image {
